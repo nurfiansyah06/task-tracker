@@ -5,14 +5,17 @@ This is a simple project from (https://roadmap.sh/projects/task-tracker)
 
 ## Run the API
 
-Requires Go 1.22 or later:
+Requires Go 1.22 or later and a reachable MySQL server. Create the database
+specified by `DB_NAME`, then copy `.env.example` to `.env` and set your MySQL
+credentials:
 
 ```sh
+cp .env.example .env
 go run .
 ```
 
-The server listens on all interfaces at port `3000` (locally, `http://localhost:3000`). Tasks persist in `task.json`
-in the working directory. A missing file starts an empty task list.
+The app checks the MySQL connection at startup. Tasks still persist in
+`task.json` in the working directory; a missing file starts an empty task list.
 This local API has no authentication.
 
 ## Endpoints
